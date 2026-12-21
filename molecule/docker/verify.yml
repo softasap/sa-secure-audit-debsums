@@ -1,0 +1,33 @@
+---
+# debsums has no service, so the docker verify has no systemd-dependent
+# assertions — same package + binary shape as molecule/default/verify.yml.
+- name: Verify debsums installation (docker)
+  hosts: all
+  gather_facts: true
+  become: true
+  tasks:
+    - name: Verify | debsums package is installed
+      ansible.builtin.package_facts:
+        manager: auto
+
+    - name: Verify | Assert debsums package present
+      ansible.builtin.assert:
+        that:
+          - "'debsums' in ansible_facts.packages"
+        fail_msg: "debsums package is not installed"
+        success_msg: "debsums package is installed"
+
+    # No checksum scan here: a full debsums run against every installed
+    # package is far too slow for the verify step.
+    - name: Verify | Check debsums binary
+      ansible.builtin.stat:
+        path: /usr/bin/debsums
+      register: debsums_binary
+
+    - name: Verify | Assert debsums binary exists and is executable
+      ansible.builtin.assert:
+        that:
+          - debsums_binary.stat.exists
+          - debsums_binary.stat.executable
+        fail_msg: "/usr/bin/debsums is missing or not executable"
+        success_msg: "/usr/bin/debsums is present and executable"

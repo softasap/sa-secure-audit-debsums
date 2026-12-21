@@ -1,6 +1,6 @@
 ---
-  - name: DebSums | Install package
-    package: name="debsums"
-    become: yes
-    tags: debsums
-
+- name: DebSums | Install package
+  ansible.builtin.package:
+    name: "debsums"
+  become: true
+  tags: debsums

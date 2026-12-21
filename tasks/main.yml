@@ -1,4 +1,4 @@
 ---
 # tasks file for sa-secure-audit-debsums
-
-  - include_tasks: tasks_debsums.yml
+- name: Include debsums tasks from tasks_debsums.yml
+  ansible.builtin.include_tasks: "tasks_debsums.yml"
